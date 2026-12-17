@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redshift-music-warehouse"
+version = "1.0.0"
+description = "Amazon Redshift star-schema warehouse with S3 staging and cluster provisioning scripts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Cedric Njamen", email = "cedric.njamen.pro@gmail.com" }]
+dependencies = ["psycopg2-binary>=2.9", "boto3>=1.34"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/redshift_dwh/iac.py" = ["E501"]   # provisioning script kept close to the upstream layout
+"src/redshift_dwh/sql_queries.py" = ["E501"]

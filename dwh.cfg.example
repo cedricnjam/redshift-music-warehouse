@@ -1,0 +1,15 @@
+; Copy to dwh.cfg. The database password is read from the DWH_DB_PASSWORD environment variable.
+[CLUSTER]
+HOST=<cluster-endpoint>.redshift.amazonaws.com
+DB_NAME=musicdwh
+DB_USER=dwhadmin
+DB_PORT=5439
+
+[IAM_ROLE]
+ARN=arn:aws:iam::<account-id>:role/music-dwh-s3-read
+
+[S3]
+LOG_DATA=s3://udacity-dend/log_data
+LOG_JSONPATH=s3://udacity-dend/log_json_path.json
+SONG_DATA=s3://udacity-dend/song_data
+REGION=us-west-2

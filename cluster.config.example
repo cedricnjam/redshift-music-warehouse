@@ -1,0 +1,28 @@
+; Copy to cluster.config. No credentials belong in this file:
+;   - AWS credentials: use the default boto3 chain (aws configure, SSO, env vars, instance profile)
+;   - master password: export REDSHIFT_MASTER_PASSWORD
+[DWH]
+DWH_CLUSTER_TYPE=single-node
+DWH_NUM_NODES=1
+DWH_NODE_TYPE=ra3.xlplus
+DWH_CLUSTER_IDENTIFIER=music-dwh
+DWH_DB=musicdwh
+DWH_DB_USER=dwhadmin
+DWH_PORT=5439
+
+[IAM_ROLE]
+NAME=music-dwh-s3-read
+DESCRIPTION=Allows Redshift to read the source S3 buckets
+POLICY_ARN=arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess
+
+[SECURITY_GROUP]
+NAME=music-dwh-sg
+DESCRIPTION=Redshift access from a single trusted IP
+
+[INBOUND_RULE]
+TYPE=Redshift
+PROTOCOL=TCP
+PORT_RANGE=5439
+; Replace with your own public IP in /32 form. Never use 0.0.0.0/0.
+CIDRIP=203.0.113.10/32
+DESCRIPTION=Admin workstation
